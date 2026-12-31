@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Private Cloud Storage berbasis Nextcloud dan Supabase" />
+  <title>CloudSpace — Private Cloud Storage</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>CloudSpace</span></a>
+      <div id="user-area" class="user-area hidden"><span id="user-email"></span><button id="logout-btn" class="btn btn-ghost">Keluar</button></div>
+    </header>
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="hero">
+          <div class="eyebrow">PRIVATE CLOUD STORAGE</div>
+          <h1>File penting,<br><span>tersimpan aman.</span></h1>
+          <p>Kelola dan akses file secara online melalui satu ruang penyimpanan pribadi.</p>
+          <div class="hero-points"><span>✓ Penyimpanan Nextcloud</span><span>✓ Autentikasi Supabase</span><span>✓ Metadata dan aktivitas</span></div>
+        </div>
+        <div class="auth-card">
+          <div class="auth-tabs"><button class="tab active" data-tab="login">Masuk</button><button class="tab" data-tab="signup">Daftar</button></div>
+          <h2 id="auth-title">Selamat datang kembali</h2>
+          <p class="muted" id="auth-subtitle">Masuk untuk membuka ruang penyimpanan Anda.</p>
+          <form id="auth-form">
+            <label>Email</label><input id="email" type="email" placeholder="nama@email.com" required autocomplete="email" />
+            <label>Kata sandi</label><input id="password" type="password" placeholder="Minimal 8 karakter" minlength="8" required autocomplete="current-password" />
+            <button id="auth-submit" class="btn btn-primary full" type="submit">Masuk ke CloudSpace</button>
+          </form>
+          <div id="auth-message" class="message" role="status"></div>
+          <p class="tiny">Akun dibuat dan diverifikasi melalui Supabase Authentication.</p>
+        </div>
+      </section>
+
+      <section id="dashboard-view" class="dashboard hidden">
+        <div class="welcome-row"><div><div class="eyebrow">RUANG PENYIMPANAN PRIBADI</div><h1>File Saya</h1><p class="muted">File disimpan di Nextcloud. Informasi file dikelola melalui Supabase.</p></div><div class="storage-chip"><span class="pulse"></span> Cloud terhubung</div></div>
+        <div class="upload-panel">
+          <div class="upload-icon">↑</div><div class="upload-copy"><strong>Unggah file ke cloud</strong><span>Pilih file dari perangkat Anda. File akan dikirim ke Nextcloud.</span></div>
+          <input id="file-input" type="file" multiple />
+          <button id="upload-btn" class="btn btn-primary">Pilih File</button>
+        </div>
+        <div id="app-message" class="message" role="status"></div>
+        <div class="files-heading"><div><h2>Semua file</h2><span id="file-count" class="muted small">0 file</span></div><button id="refresh-btn" class="btn btn-ghost">↻ Perbarui</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Nama file</th><th>Ukuran</th><th>Tanggal ditambahkan</th><th>Aksi</th></tr></thead><tbody id="files-body"><tr><td colspan="4" class="empty">Belum ada file. Unggah file pertama Anda.</td></tr></tbody></table></div>
+        <p class="footer-note">CloudSpace · Proyek Cloud Computing · Nextcloud + Supabase</p>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/src.js"></script>
+</body>
+</html>
